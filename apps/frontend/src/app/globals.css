@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'var(--font-sans)', Inter, sans-serif;
+  --font-display: 'var(--font-display)', Montserrat, sans-serif;
+
+  /* Sistema de Colores basado en la paleta de Rumo Certo */
+  --color-background: oklch(var(--background));
+  --color-foreground: oklch(var(--foreground));
+  --color-border: oklch(var(--border));
+  --color-primary: oklch(var(--primary));
+  --color-secondary: oklch(var(--secondary));
+}
+
+@layer base {
+  :root {
+    /* Tema Oscuro (Default) */
+    --background: 8.3% 0 0; /* #121212 */
+    --foreground: 91.76% 0 0; /* #EAEAEA */
+    --border: 15% 0.01 250; /* Un gris oscuro azulado para bordes */
+    --primary: 40.58% 0.22 259.45; /* #0057B8 */
+    --secondary: 79.91% 0.23 85.35; /* #FFC107 */
+  }
+
+  .light {
+    /* Tema Claro */
+    --background: 97.65% 0.01 100; /* #F8F9FA */
+    --foreground: 13.33% 0 0; /* #212529 */
+    --border: 90% 0.01 250; /* Un gris claro para bordes */
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    @apply font-sans antialiased;
+  }
+}
